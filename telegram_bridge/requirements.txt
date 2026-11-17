@@ -1,0 +1,6 @@
+# Telegram bridge dependencies (install on the Kali/Ubuntu VM).
+# The engines themselves are separate:
+#   pipx install ptai                      # pentest-ai execution engine
+#   npm i -g @anthropic-ai/claude-code     # + pentest-ai-agents subagents
+python-telegram-bot>=21,<23
+PyYAML>=6.0

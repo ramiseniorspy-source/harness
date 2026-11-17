@@ -198,6 +198,23 @@ service other than the target — should be reviewed before you add it.
 
 ---
 
+## Phone control (Telegram bridge)
+
+`telegram_bridge/` is an optional bot you run **on the VM** to drive pentest
+engines from your phone — it wraps [`ptai`](https://github.com/0xSteph/pentest-ai)
+(execution, verified findings) and the
+[pentest-ai-agents](https://github.com/0xSteph/pentest-ai-agents) (planning via
+headless Claude Code). It reuses this repo's scope guard as an independent
+pre-check, is locked to your Telegram chat id, and gates intrusive scans behind
+an arm/confirm step. Setup and command reference: **[docs/PHONE.md](docs/PHONE.md)**.
+
+```bash
+pip install -r telegram_bridge/requirements.txt
+cp bridge.sample.yaml bridge.yaml        # set allowed_chat_ids + scope_file
+export TELEGRAM_BOT_TOKEN=123456:...
+python -m telegram_bridge.bot --config bridge.yaml
+```
+
 ## Project layout
 
 ```

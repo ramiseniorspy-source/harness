@@ -1,0 +1,39 @@
+# Telegram bridge config. Copy to bridge.yaml and edit.
+# Secrets can also come from env: TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_IDS.
+
+telegram:
+  # From @BotFather. Prefer the env var TELEGRAM_BOT_TOKEN over putting it here.
+  token: ""
+  # YOUR Telegram numeric chat id(s). The bot refuses to start with this empty
+  # and ignores every other user. Get your id by messaging @userinfobot.
+  allowed_chat_ids:
+    - 123456789
+
+# The same scope file the harness uses — the bridge scope-checks every target
+# before launching ptai (ptai also enforces its own scope: two independent guards).
+scope_file: scope.yaml
+
+# Where engagement logs / reports land on the VM.
+workdir: engagements_phone
+
+# Intrusive actions (/scan, /replay) require the bot to be "armed".
+armed_default: false        # start disarmed; use /arm from the phone
+arm_window_minutes: 30      # auto-disarm after this long
+
+resolve_hostnames: true
+allow_resolved_in_scope: false
+
+engines:
+  ptai_bin: ptai
+  ptai_default_scope: full          # recon|web|ad|cloud|full
+  ptai_default_intensity: safe      # stealth|safe|normal|aggressive  (start conservative)
+  # How the bridge invokes the pentest-ai-agents (headless Claude Code).
+  # {prompt} is replaced with the planning preamble + your text.
+  claude_cmd: ["claude", "-p", "{prompt}"]
+  claude_timeout: 300
+
+job:
+  progress_seconds: 20        # how often to push a progress update
+  max_runtime_seconds: 7200   # hard-kill a job after this
+  output_tail_lines: 2000
+  progress_tail_lines: 12
