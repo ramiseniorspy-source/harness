@@ -1,0 +1,30 @@
+# Scope definition — the HARD boundary for what the agent may touch.
+# Every tool invocation is checked against this file. Default is DENY:
+# anything not matched here (or matching a deny rule) is refused, and the
+# decision is logged to engagements/<run>/scope_decisions.log.
+#
+# Edit this to match YOUR authorized engagement. The values below are a
+# lab example (HTB-style single host + a local VM subnet).
+
+# Explicit single IPs (each treated as a /32). Good for an HTB target box.
+ips:
+  - 10.10.11.42          # example HTB target
+  - 192.168.56.101       # example local VM
+
+# CIDR ranges. A scan target CIDR must be fully contained in one of these.
+cidrs:
+  - 192.168.56.0/24      # example VirtualBox host-only network
+  # - 10.10.10.0/23      # HTB lab range (uncomment if your VPN uses it)
+
+# Hostnames that are allowed. A hostname is accepted only if it is listed
+# here AND every IP it resolves to is inside an allowed ip/cidr above
+# (prevents DNS tricks from pointing an allowed name out of scope).
+# Use a leading dot (or *.) for a wildcard domain suffix.
+hostnames:
+  - target.htb
+  - ".example.htb"       # allows app.example.htb, admin.example.htb, ...
+
+# Extra explicit denies, on top of the automatic ones (loopback, detected
+# default gateway, and the broadcast address of each allowed CIDR).
+deny:
+  - 192.168.56.1         # e.g. the host-only adapter / gateway you don't want touched

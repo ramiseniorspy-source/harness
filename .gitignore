@@ -1,0 +1,14 @@
+# engagement artifacts (state, findings, evidence, logs) — never commit these
+engagements/
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

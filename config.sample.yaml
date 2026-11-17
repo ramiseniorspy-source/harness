@@ -1,0 +1,32 @@
+# Optional config overrides. Pass with --config config.yaml.
+# Everything here has a sane default in harness/config.py; override only what
+# you need.
+
+mode: htb          # recon | htb | ctf  (also settable with --mode)
+dry_run: false
+
+budget:
+  max_steps: 40
+  max_tokens: 1500000
+  max_cost_usd: 10.0
+  max_wall_seconds: 10800   # 3 hours
+
+planner:
+  model: claude-opus-5-5    # any current Claude model id
+  max_tokens_per_call: 4096
+  effort: ""                # "" = model default; or low|medium|high|xhigh|max
+
+tools:
+  default_timeout: 600
+  nmap_timeout: 1800
+  ffuf_timeout: 1200
+  feroxbuster_timeout: 1200
+  nuclei_timeout: 1800
+  resolve_hostnames: true
+  # If true, a hostname not named in scope.yaml is allowed when ALL its
+  # resolved IPs fall inside an allowed CIDR. Default false (stricter).
+  allow_resolved_in_scope: false
+
+paths:
+  workdir: engagements
+  run_name: my-engagement
